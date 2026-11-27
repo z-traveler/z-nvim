@@ -2,13 +2,13 @@ return {
   {
     "z-traveler/omni-hooks",
     name = "omni-prompt-editor",
-    commit = "cfdd8f07f59641f3abb023dbcae7b8d2ff18d227",
+    branch = "main",
     lazy = false,
     -- 先加载参数导航，避免 VeryLazy 在 Ctrl+G 之后覆盖 [a / ]a。
     dependencies = { "nvim-treesitter/nvim-treesitter-textobjects" },
     config = function(plugin)
       vim.opt.runtimepath:prepend(plugin.dir .. "/modules/prompt-editor/nvim")
-      -- 避免旧的 site module 覆盖 lazy.nvim 固定的版本
+      -- 避免旧的 site module 覆盖 lazy.nvim 管理的版本
       local module = dofile(plugin.dir .. "/modules/prompt-editor/nvim/lua/omni-prompt-editor/init.lua")
       package.loaded["omni-prompt-editor"] = module
       module.setup()

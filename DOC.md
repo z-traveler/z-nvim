@@ -36,8 +36,7 @@
 
 ## Codex / Claude Code Prompt Editor
 
-`omni-prompt-editor` 由 lazy.nvim 从 `z-traveler/omni-hooks` 安装；它和 markview 的提交都固定
-在版本管理中的插件规格内。本仓库的 `lazy-lock.json` 按既有规则仅保留在本机，不提交。
+`omni-prompt-editor` 由 lazy.nvim 从 `z-traveler/omni-hooks` 的 `main` 分支安装并保持跟踪（不锁定 commit），支持 Codex、Claude Code 与 Antigravity CLI（`agy`）；`markview` 的提交仍固定在版本管理中的插件规格内，本仓库的 `lazy-lock.json` 按既有规则仅保留在本机，不提交。
 按 `Ctrl+G` 打开临时输入文件时，上方显示只读回答，下方保留当前输入；默认在输入区左侧
 显示固定宽度的历史 pane，不抢输入焦点。回答区与输入区仅在首次打开时分配尺寸，之后
 浏览历史不再根据回答长短调整布局，手动调整的尺寸也会保留。pane/float 的每条记录固定三行：
@@ -86,7 +85,7 @@ nvim --headless "+Lazy! update omni-prompt-editor markview.nvim" +qa
 ```
 
 后两条命令将各自的 static hook 配置重新生成到当前运行配置。运行时还需要 `bash`、`jq` 和 `ps`。
-验证本机渲染器、parser、开关与 prompt-editor 固定版本：
+验证本机渲染器、parser、开关与 prompt-editor 插件：
 
 ```bash
 nvim --headless '+lua dofile("scripts/test-markdown.lua")'

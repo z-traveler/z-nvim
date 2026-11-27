@@ -54,10 +54,16 @@ local function check()
   local lock = vim.json.decode(table.concat(vim.fn.readfile(vim.fn.stdpath("config") .. "/lazy-lock.json"), "\n"))
   assert(plugins["markview.nvim"].commit == lock["markview.nvim"].commit, "markview pin and local lock disagree")
   local prompt_editor = assert(plugins["omni-prompt-editor"], "prompt editor is missing")
-  assert(prompt_editor.commit == lock["omni-prompt-editor"].commit, "prompt editor pin and lock disagree")
+  assert(prompt_editor.commit == nil, "omni-prompt-editor should track main without a commit pin")
+  assert(prompt_editor.branch == "main", "omni-prompt-editor should track the main branch")
   assert(
     vim.fn.filereadable(prompt_editor.dir .. "/modules/prompt-editor/nvim/lua/omni-prompt-editor/omni-history.lua") == 1,
     "the installed prompt editor has no corner-history UI"
+  )
+  assert(
+    debug.getinfo(require("omni-prompt-editor").setup, "S").source
+      == "@" .. prompt_editor.dir .. "/modules/prompt-editor/nvim/lua/omni-prompt-editor/init.lua",
+    "require('omni-prompt-editor') did not resolve to lazy plugin runtime"
   )
 
   local answer_win = vim.api.nvim_get_current_win()
