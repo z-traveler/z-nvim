@@ -51,8 +51,7 @@ local function check()
   local toggle = vim.fn.maparg("<leader>um", "n", false, true)
   assert(toggle.rhs and toggle.rhs:find("Markview toggle", 1, true), "Markdown toggle still targets the old renderer")
 
-  local lock = vim.json.decode(table.concat(vim.fn.readfile(vim.fn.stdpath("config") .. "/lazy-lock.json"), "\n"))
-  assert(plugins["markview.nvim"].commit == lock["markview.nvim"].commit, "markview pin and local lock disagree")
+  assert(plugins["markview.nvim"].commit == nil, "markview should roll without a commit pin")
   local prompt_editor = assert(plugins["omni-prompt-editor"], "prompt editor is missing")
   assert(prompt_editor.commit == nil, "omni-prompt-editor should track main without a commit pin")
   assert(prompt_editor.branch == "main", "omni-prompt-editor should track the main branch")
@@ -141,7 +140,7 @@ end
 
 local ok, failure = xpcall(check, debug.traceback)
 if ok then
-  print("markview, Markdown parsers, toggle and prompt-editor pin verified")
+  print("markview, Markdown parsers, toggle and prompt-editor verified")
   vim.cmd("cquit! 0")
 else
   vim.api.nvim_err_writeln(failure)

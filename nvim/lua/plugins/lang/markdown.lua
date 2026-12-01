@@ -5,7 +5,6 @@ return {
   },
   {
     "OXY2DEV/markview.nvim",
-    commit = "ecc5a8867daa1856f8bcc5fdbceca8f5a5ce5f5d",
     lazy = false,
     opts = {
       markdown = {

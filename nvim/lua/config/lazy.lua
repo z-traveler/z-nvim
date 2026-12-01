@@ -15,8 +15,9 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 local mason_bin = vim.fn.stdpath("data") .. "/mason/bin"
+local path_sep = vim.fn.has("win32") == 1 and ";" or ":"
 if not string.find(vim.env.PATH or "", mason_bin, 1, true) then
-  vim.env.PATH = mason_bin .. ":" .. (vim.env.PATH or "")
+  vim.env.PATH = mason_bin .. path_sep .. (vim.env.PATH or "")
 end
 
 require("lazy").setup({

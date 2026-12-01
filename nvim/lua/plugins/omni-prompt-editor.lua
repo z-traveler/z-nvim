@@ -8,10 +8,7 @@ return {
     dependencies = { "nvim-treesitter/nvim-treesitter-textobjects" },
     config = function(plugin)
       vim.opt.runtimepath:prepend(plugin.dir .. "/modules/prompt-editor/nvim")
-      -- 避免旧的 site module 覆盖 lazy.nvim 管理的版本
-      local module = dofile(plugin.dir .. "/modules/prompt-editor/nvim/lua/omni-prompt-editor/init.lua")
-      package.loaded["omni-prompt-editor"] = module
-      module.setup()
+      require("omni-prompt-editor").setup()
 
       local function attach_marksman()
         local marksman = vim.lsp.config.marksman

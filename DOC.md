@@ -36,7 +36,7 @@
 
 ## Codex / Claude Code Prompt Editor
 
-`omni-prompt-editor` 由 lazy.nvim 从 `z-traveler/omni-hooks` 的 `main` 分支安装并保持跟踪（不锁定 commit），支持 Codex、Claude Code 与 Antigravity CLI（`agy`）；`markview` 的提交仍固定在版本管理中的插件规格内，本仓库的 `lazy-lock.json` 按既有规则仅保留在本机，不提交。
+`omni-prompt-editor` 由 lazy.nvim 跟踪 `z-traveler/omni-hooks` 的 `main` 分支安装，支持 Codex、Claude Code 与 Antigravity CLI（`agy`）；所有插件均滚动更新，本仓库的 `lazy-lock.json` 仅保留在本机，不提交。
 按 `Ctrl+G` 打开临时输入文件时，上方显示只读回答，下方保留当前输入；默认在输入区左侧
 显示固定宽度的历史 pane，不抢输入焦点。回答区与输入区仅在首次打开时分配尺寸，之后
 浏览历史不再根据回答长短调整布局，手动调整的尺寸也会保留。pane/float 的每条记录固定三行：
@@ -79,7 +79,7 @@ Treesitter 参数导航。列表需要 fzf-lua 与 fzf >= 0.53；Markdown 渲染
 新机器拉取配置后执行：
 
 ```bash
-nvim --headless "+Lazy! update omni-prompt-editor markview.nvim" +qa
+nvim --headless "+Lazy! sync" +qa
 ~/.codex/switch-config.sh <profile>
 ~/.claude/switch-settings.sh <profile> --force
 ```
@@ -550,9 +550,14 @@ Neovim 内验证：
 
 ### 插件管理
 
-| 快捷键 | 说明 |
-|--------|------|
+插件由 lazy.nvim 滚动管理（仅 `blink.cmp` / `blink.pairs` 使用 `version = "*"` 获取预编译二进制），`lazy-lock.json` 仅保留在本机。
+
+| 快捷键 / 命令 | 说明 |
+|---------------|------|
 | `<leader>P` | 打开 Lazy 插件管理界面 |
+| `:Lazy update` | 更新全部插件 |
+| `nvim --headless "+Lazy! update" +qa` | 命令行更新全部插件 |
+| `nvim --headless "+Lazy! sync" +qa` | 同步全部插件（安装/清理/更新） |
 
 ---
 
