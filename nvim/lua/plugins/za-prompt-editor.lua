@@ -1,14 +1,15 @@
 return {
   {
-    "z-traveler/omni-hooks",
-    name = "omni-prompt-editor",
+    "z-traveler/z-agent",
+    name = "za-prompt-editor",
+    dir = vim.fn.expand("~/projects/z-agent/packages/za-hooks"),
     branch = "main",
     lazy = false,
     -- 先加载参数导航，避免 VeryLazy 在 Ctrl+G 之后覆盖 [a / ]a。
     dependencies = { "nvim-treesitter/nvim-treesitter-textobjects" },
     config = function(plugin)
       vim.opt.runtimepath:prepend(plugin.dir .. "/modules/prompt-editor/nvim")
-      require("omni-prompt-editor").setup()
+      require("za-prompt-editor").setup()
 
       local function attach_marksman()
         local marksman = vim.lsp.config.marksman
@@ -25,9 +26,9 @@ return {
             and not vim.bo[buf].modifiable
             and vim.api.nvim_buf_get_name(buf) == ""
           then
-            local name = ("omni-prompt-answer-%d.md"):format(vim.fn.getpid())
+            local name = ("za-prompt-answer-%d.md"):format(vim.fn.getpid())
             vim.api.nvim_buf_set_name(buf, vim.fs.joinpath(vim.fn.stdpath("run"), name))
-            vim.b[buf].omni_prompt_answer = true
+            vim.b[buf].za_prompt_answer = true
             vim.lsp.start(marksman, { bufnr = buf })
           end
         end

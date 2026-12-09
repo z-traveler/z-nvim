@@ -36,7 +36,7 @@
 
 ## Codex / Claude Code Prompt Editor
 
-`omni-prompt-editor` 由 lazy.nvim 跟踪 `z-traveler/omni-hooks` 的 `main` 分支安装，支持 Codex、Claude Code 与 Antigravity CLI（`agy`）；所有插件均滚动更新，本仓库的 `lazy-lock.json` 仅保留在本机，不提交。
+`za-prompt-editor` 来自 `~/projects/z-agent/packages/za-hooks`（由 `z-agent` 统一维护），支持 Codex、Claude Code 与 Antigravity CLI（`agy`）；所有插件均滚动更新，本仓库的 `lazy-lock.json` 仅保留在本机，不提交。
 按 `Ctrl+G` 打开临时输入文件时，上方显示只读回答，下方保留当前输入；默认在输入区左侧
 显示固定宽度的历史 pane，不抢输入焦点。回答区与输入区仅在首次打开时分配尺寸，之后
 浏览历史不再根据回答长短调整布局，手动调整的尺寸也会保留。pane/float 的每条记录固定三行：
@@ -45,16 +45,16 @@
 RGB 与终端配色都跟随主题。
 未保存 prompt 的旧记录明确显示 `[prompt unavailable]`，不猜测补写，也不加「回答／未完成／过程」标签。
 导航标题只保留 `7/8`，不附快捷键提示。
-Pi 的 Ctrl+G 使用单独安装的 omni-hooks Pi bundle，但共享 Neovim 配色与 markview 渲染配置。
+Pi 的 Ctrl+G 使用 `packages/za-hooks` 对应的 Pi 扩展包，但共享 Neovim 配色与 markview 渲染配置。
 
-导航布局读取用户 env.json 的 `omni_hooks["prompt-editor"].history`：
+导航布局读取用户 env.json 的 `za_hooks["prompt-editor"].history`：
 `view` 为 `pane` / `float`，`target` 为 `input` / `answer`，`position` 在 pane 下为
 `top` / `bottom` / `left` / `right`，在 float 下为
 `top-left` / `top-right` / `bottom-left` / `bottom-right`。默认 `pane` / `input` / `left`。
-Pi 的文件为 `~/.pi/agent/omni-hooks/env.json`；本机使用输入区右侧 pane，对应配置：
+Pi 的文件为 `~/.pi/agent/za-hooks/env.json`；本机使用输入区右侧 pane，对应配置：
 
 ```json
-{"omni_hooks":{"prompt-editor":{"history":{"view":"pane","target":"input","position":"right"}}}}
+{"za_hooks":{"prompt-editor":{"history":{"view":"pane","target":"input","position":"right"}}}}
 ```
 
 只合并此 namespace，保留已有 notify/diary 配置；重开 Ctrl+G 生效。

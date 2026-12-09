@@ -52,17 +52,17 @@ local function check()
   assert(toggle.rhs and toggle.rhs:find("Markview toggle", 1, true), "Markdown toggle still targets the old renderer")
 
   assert(plugins["markview.nvim"].commit == nil, "markview should roll without a commit pin")
-  local prompt_editor = assert(plugins["omni-prompt-editor"], "prompt editor is missing")
-  assert(prompt_editor.commit == nil, "omni-prompt-editor should track main without a commit pin")
-  assert(prompt_editor.branch == "main", "omni-prompt-editor should track the main branch")
+  local prompt_editor = assert(plugins["za-prompt-editor"], "prompt editor is missing")
+  assert(prompt_editor.commit == nil, "za-prompt-editor should track main without a commit pin")
+  assert(prompt_editor.branch == "main", "za-prompt-editor should track the main branch")
   assert(
-    vim.fn.filereadable(prompt_editor.dir .. "/modules/prompt-editor/nvim/lua/omni-prompt-editor/omni-history.lua") == 1,
+    vim.fn.filereadable(prompt_editor.dir .. "/modules/prompt-editor/nvim/lua/za-prompt-editor/za-history.lua") == 1,
     "the installed prompt editor has no corner-history UI"
   )
   assert(
-    debug.getinfo(require("omni-prompt-editor").setup, "S").source
-      == "@" .. prompt_editor.dir .. "/modules/prompt-editor/nvim/lua/omni-prompt-editor/init.lua",
-    "require('omni-prompt-editor') did not resolve to lazy plugin runtime"
+    debug.getinfo(require("za-prompt-editor").setup, "S").source
+      == "@" .. prompt_editor.dir .. "/modules/prompt-editor/nvim/lua/za-prompt-editor/init.lua",
+    "require('za-prompt-editor') did not resolve to lazy plugin runtime"
   )
 
   local answer_win = vim.api.nvim_get_current_win()
@@ -70,8 +70,8 @@ local function check()
   local input_win, input_buf = vim.api.nvim_get_current_win(), vim.api.nvim_get_current_buf()
   vim.bo[input_buf].filetype = "markdown"
   vim.api.nvim_buf_set_lines(input_buf, 0, -1, false, { "draft stays unchanged" })
-  local source = vim.env.OMNI_HOOKS_TEST_SOURCE or prompt_editor.dir
-  local history = dofile(source .. "/modules/prompt-editor/nvim/lua/omni-prompt-editor/omni-history.lua")
+  local source = vim.env.ZA_HOOKS_TEST_SOURCE or prompt_editor.dir
+  local history = dofile(source .. "/modules/prompt-editor/nvim/lua/za-prompt-editor/za-history.lua")
   local turns = {
     { id = "0001", updated_at = 1700000000, snippet = "first", has_final = true },
     { id = "0002", updated_at = 1700000001, snippet = "latest", has_final = true },
@@ -112,12 +112,12 @@ local function check()
   assert(vim.api.nvim_buf_get_lines(input_buf, 0, -1, false)[1] == "draft stays unchanged")
 
   for _, win in ipairs(vim.api.nvim_list_wins()) do
-    if vim.b[vim.api.nvim_win_get_buf(win)].omni_prompt_history and vim.api.nvim_win_get_config(win).relative == "" then
+    if vim.b[vim.api.nvim_win_get_buf(win)].za_prompt_history and vim.api.nvim_win_get_config(win).relative == "" then
       local lines = vim.api.nvim_buf_get_lines(vim.api.nvim_win_get_buf(win), 0, -1, false)
       assert(#lines % 3 == 0 and lines[2] == "  Latest question", "history prompt needs its own row")
-      local question = vim.api.nvim_get_hl(0, { name = "OmniHistoryQuestion", link = false })
-      local summary = vim.api.nvim_get_hl(0, { name = "OmniHistoryAnswer", link = false })
-      local selection = vim.api.nvim_get_hl(0, { name = "OmniHistorySelected", link = false })
+      local question = vim.api.nvim_get_hl(0, { name = "ZaHistoryQuestion", link = false })
+      local summary = vim.api.nvim_get_hl(0, { name = "ZaHistoryAnswer", link = false })
+      local selection = vim.api.nvim_get_hl(0, { name = "ZaHistorySelected", link = false })
       assert(question.bold and question.fg ~= summary.fg, "history questions and summaries need distinct emphasis")
       assert(not selection.fg and not selection.ctermfg, "selection must not flatten the history text colors")
       vim.api.nvim_set_current_win(win)
