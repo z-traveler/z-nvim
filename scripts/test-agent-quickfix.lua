@@ -5,7 +5,7 @@ local function check()
   assert(vim.fn.maparg("<leader>sQ", "n"):find("quickfix_stack", 1, true), "sQ must open the quickfix stack")
   assert(vim.fn.maparg("<leader>fQ", "n") == "", "obsolete fQ mapping is still present")
   local plugin = assert(require("lazy.core.config").plugins["za-prompt-editor"])
-  local source = vim.env.ZA_HOOKS_TEST_SOURCE or plugin.dir
+  local source = vim.env.ZA_HOOKS_TEST_SOURCE or (plugin.dir .. "/packages/za-hooks")
   local module = dofile(source .. "/modules/nvim/pi/lua/za-pi-nvim/init.lua")
   local first, second = directory .. "/first.lua", directory .. "/second.lua"
   vim.fn.writefile({ "local a=1", "local b=2", "local c=3", "local d=4", "return a+b+c+d" }, first)

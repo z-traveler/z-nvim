@@ -36,7 +36,7 @@
 
 ## Codex / Claude Code Prompt Editor
 
-`za-prompt-editor` 来自 `~/projects/z-agent/packages/za-hooks`（由 `z-agent` 统一维护），支持 Codex、Claude Code 与 Antigravity CLI（`agy`）；所有插件均滚动更新，本仓库的 `lazy-lock.json` 仅保留在本机，不提交。
+`za-prompt-editor` 由 lazy.nvim 跟踪 `z-traveler/z-agent` 的 `main` 分支安装（加载仓库内 `packages/za-hooks/modules/prompt-editor/nvim`），支持 Codex、Claude Code 与 Antigravity CLI（`agy`）；所有插件均滚动更新，本仓库的 `lazy-lock.json` 仅保留在本机，不提交。
 按 `Ctrl+G` 打开临时输入文件时，上方显示只读回答，下方保留当前输入；默认在输入区左侧
 显示固定宽度的历史 pane，不抢输入焦点。回答区与输入区仅在首次打开时分配尺寸，之后
 浏览历史不再根据回答长短调整布局，手动调整的尺寸也会保留。pane/float 的每条记录固定三行：
@@ -80,11 +80,10 @@ Treesitter 参数导航。列表需要 fzf-lua 与 fzf >= 0.53；Markdown 渲染
 
 ```bash
 nvim --headless "+Lazy! sync" +qa
-~/.codex/switch-config.sh <profile>
-~/.claude/switch-settings.sh <profile> --force
+za apply
 ```
 
-后两条命令将各自的 static hook 配置重新生成到当前运行配置。运行时还需要 `bash`、`jq` 和 `ps`。
+`za apply`（来自 `z-agent`）负责将 Codex、Claude Code、Antigravity CLI 与 Pi 的 hooks 及相关配置部署到本机。运行时需要 `bash`、`jq`、`ps` 与 `node`。
 验证本机渲染器、parser、开关与 prompt-editor 插件：
 
 ```bash

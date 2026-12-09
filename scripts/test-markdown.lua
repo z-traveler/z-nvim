@@ -56,12 +56,12 @@ local function check()
   assert(prompt_editor.commit == nil, "za-prompt-editor should track main without a commit pin")
   assert(prompt_editor.branch == "main", "za-prompt-editor should track the main branch")
   assert(
-    vim.fn.filereadable(prompt_editor.dir .. "/modules/prompt-editor/nvim/lua/za-prompt-editor/za-history.lua") == 1,
+    vim.fn.filereadable(prompt_editor.dir .. "/packages/za-hooks/modules/prompt-editor/nvim/lua/za-prompt-editor/za-history.lua") == 1,
     "the installed prompt editor has no corner-history UI"
   )
   assert(
     debug.getinfo(require("za-prompt-editor").setup, "S").source
-      == "@" .. prompt_editor.dir .. "/modules/prompt-editor/nvim/lua/za-prompt-editor/init.lua",
+      == "@" .. prompt_editor.dir .. "/packages/za-hooks/modules/prompt-editor/nvim/lua/za-prompt-editor/init.lua",
     "require('za-prompt-editor') did not resolve to lazy plugin runtime"
   )
 
@@ -70,7 +70,7 @@ local function check()
   local input_win, input_buf = vim.api.nvim_get_current_win(), vim.api.nvim_get_current_buf()
   vim.bo[input_buf].filetype = "markdown"
   vim.api.nvim_buf_set_lines(input_buf, 0, -1, false, { "draft stays unchanged" })
-  local source = vim.env.ZA_HOOKS_TEST_SOURCE or prompt_editor.dir
+  local source = vim.env.ZA_HOOKS_TEST_SOURCE or (prompt_editor.dir .. "/packages/za-hooks")
   local history = dofile(source .. "/modules/prompt-editor/nvim/lua/za-prompt-editor/za-history.lua")
   local turns = {
     { id = "0001", updated_at = 1700000000, snippet = "first", has_final = true },

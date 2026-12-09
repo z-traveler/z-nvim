@@ -2,13 +2,12 @@ return {
   {
     "z-traveler/z-agent",
     name = "za-prompt-editor",
-    dir = vim.fn.expand("~/projects/z-agent/packages/za-hooks"),
     branch = "main",
     lazy = false,
     -- 先加载参数导航，避免 VeryLazy 在 Ctrl+G 之后覆盖 [a / ]a。
     dependencies = { "nvim-treesitter/nvim-treesitter-textobjects" },
     config = function(plugin)
-      vim.opt.runtimepath:prepend(plugin.dir .. "/modules/prompt-editor/nvim")
+      vim.opt.runtimepath:prepend(plugin.dir .. "/packages/za-hooks/modules/prompt-editor/nvim")
       require("za-prompt-editor").setup()
 
       local function attach_marksman()
