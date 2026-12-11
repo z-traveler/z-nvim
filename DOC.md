@@ -37,7 +37,7 @@
 ## Codex / Claude Code Prompt Editor
 
 `za-prompt-editor` 由 lazy.nvim 跟踪 `z-traveler/z-agent` 的 `main` 分支安装（加载仓库内 `packages/za-hooks/modules/prompt-editor/nvim`），支持 Codex、Claude Code 与 Antigravity CLI（`agy`）；所有插件均滚动更新，本仓库的 `lazy-lock.json` 仅保留在本机，不提交。
-按 `Ctrl+G` 打开临时输入文件时，上方显示只读回答，下方保留当前输入；默认在输入区左侧
+按 `Ctrl+G` 打开临时输入文件时，上方显示只读回答，下方保留当前输入；默认在输入区右侧
 显示固定宽度的历史 pane，不抢输入焦点。回答区与输入区仅在首次打开时分配尺寸，之后
 浏览历史不再根据回答长短调整布局，手动调整的尺寸也会保留。pane/float 的每条记录固定三行：
 序号/时间、用户提问、回答摘要各占一行，避免窄窗口中的时间挤掉提问。序号取冷色并加粗，
@@ -50,8 +50,8 @@ Pi 的 Ctrl+G 使用 `packages/za-hooks` 对应的 Pi 扩展包，但共享 Neov
 导航布局读取用户 env.json 的 `za_hooks["prompt-editor"].history`：
 `view` 为 `pane` / `float`，`target` 为 `input` / `answer`，`position` 在 pane 下为
 `top` / `bottom` / `left` / `right`，在 float 下为
-`top-left` / `top-right` / `bottom-left` / `bottom-right`。默认 `pane` / `input` / `left`。
-Pi 的文件为 `~/.pi/agent/za-hooks/env.json`；本机使用输入区右侧 pane，对应配置：
+`top-left` / `top-right` / `bottom-left` / `bottom-right`。默认 `pane` / `input` / `right`（float 默认 `top-right`）。
+现在默认即为输入区右侧 pane，通常无需额外配置；仅在需要覆盖默认布局时，于对应 harness 的 `env.json`（如 `~/.pi/agent/za-hooks/env.json`）合并以下配置：
 
 ```json
 {"za_hooks":{"prompt-editor":{"history":{"view":"pane","target":"input","position":"right"}}}}

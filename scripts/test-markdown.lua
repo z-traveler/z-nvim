@@ -111,8 +111,14 @@ local function check()
   assert(vim.api.nvim_get_current_win() == input_win, "history navigation stole draft focus")
   assert(vim.api.nvim_buf_get_lines(input_buf, 0, -1, false)[1] == "draft stays unchanged")
 
+  local found_history = false
   for _, win in ipairs(vim.api.nvim_list_wins()) do
     if vim.b[vim.api.nvim_win_get_buf(win)].za_prompt_history and vim.api.nvim_win_get_config(win).relative == "" then
+      found_history = true
+      assert(
+        vim.api.nvim_win_get_position(win)[2] > vim.api.nvim_win_get_position(input_win)[2],
+        "history pane should default to the right of input"
+      )
       local lines = vim.api.nvim_buf_get_lines(vim.api.nvim_win_get_buf(win), 0, -1, false)
       assert(#lines % 3 == 0 and lines[2] == "  Latest question", "history prompt needs its own row")
       local question = vim.api.nvim_get_hl(0, { name = "ZaHistoryQuestion", link = false })
@@ -129,6 +135,7 @@ local function check()
       assert(vim.api.nvim_get_current_win() == win, "Enter left the history pane")
     end
   end
+  assert(found_history, "history pane window was not created")
 
   vim.cmd("new")
   vim.bo.filetype = "lua"
